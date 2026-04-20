@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+
+
+<head lang="en">
+    <meta charset="UTF-8">
+    <title>Etch-a-Sketch</title>
+</head>
+
+<body style="display: flex;flex-direction: column; justify-content: center;align-items: center; margin: 0px;">
+    <div class="top-layer">
+        <h3 style="margin: 10px;">This is a Etch-a-sketch</h3>
+        <div style="display: flex; justify-content: space-around;">
+        <button onclick="reset()">Reset</button>
+        <button onclick="changeGrid()">Change Grid</button>
+    </div>
+        
+    </div>
+
+    <div id="container" style="height: 960px;width: 960px;border: 4px solid black;"></div>
+
+    <script>
+        let gridSize = 16 ;
+        
+        let playClicked = false;
+        const box = document.querySelector("#container");
+        box.style.margin = "5px"
+        box.style.display = "flex";
+        box.style.flexDirection = "column";
+        box.style.justifyContent = "center";
+        box.style.alignItems = "center";
+
+        const play = document.createElement("button");
+        play.textContent = "Start";
+        play.addEventListener("click", function() {
+            box.removeChild(box.lastChild);
+            
+            createGrid();
+            playClicked = true;
+
+        
+        });
+
+        box.appendChild(play);
+
+        const boxHeight = 800;
+        const boxWidth = 800;
+        
+        function createGrid(){
+            let gridHeigth = (960/gridSize);
+            console.log(gridHeigth);
+            for(let j=0 ; j< gridSize ; j++){
+                const layer = document.createElement("div");
+                layer.classList.add("layer"+j);
+                const horBox = document.createElement("div");
+                horBox.classList.add("horBox")
+                horBox.style.display = "flex";
+            for(let i = 0; i<gridSize;i++){
+                const innerBox = document.createElement("div");
+                innerBox.classList.add("innerBox");
+                innerBox.style.boxSizing = "border-box";
+                innerBox.style.height = gridHeigth+"px";
+                innerBox.style.width = gridHeigth+"px";
+
+                horBox.appendChild(innerBox);
+                    
+            }
+            
+                layer.appendChild(horBox);    
+                box.appendChild(layer);
+                
+            }
+            const info = document.createElement("p");
+            info.textContent = gridSize + " x "+ gridSize +" dimensions"
+            info.style.display= "flex";
+            info.style.justifyContent = "center";
+            info.style.alignItems = "center";
+            
+            const topLayer = document.querySelector(".top-layer");
+           
+
+            if(topLayer.childElementCount == 3){
+                topLayer.removeChild(topLayer.lastChild);
+            }
+            topLayer.appendChild(info);
+
+        }
+
+        function reset(){
+            if(playClicked == true){
+            gridSize = 16;
+            while(box.firstChild){
+                box.removeChild(box.lastChild);
+            }
+            createGrid();
+            }else{
+                alert("You have to Click Start");
+            }
+        }
+
+        
+        function changeGrid(){
+            if(playClicked == false){
+                
+                alert("Cannot change grid , Please click start ");
+            }else{
+            gridSize = prompt("input new grid size (Range = 8 - 100)");
+
+            if(gridSize< 8 || gridSize>100){
+                alert("Out of range please enter in range (Range 8 - 100) ")
+            }else {
+
+                while(box.firstChild){
+                    box.removeChild(box.lastChild)
+                }
+                createGrid();
+            }
+        }
+    }
+
+   box.addEventListener("mouseover" , () =>{
+    if(event.target.classList.contains("innerBox")){
+        let Rcolor = Math.random()* 256;
+        let Gcolor = Math.random()* 256;
+        let Bcolor = Math.random()* 256;
+        console.log("RGB("+Rcolor+","+Gcolor+","+Bcolor+")");
+        event.target.style.backgroundColor = "RGB("+Rcolor+","+Gcolor+","+Bcolor+")";
+
+
+        
+    }
+   })
+
+    </script>
+</body>
